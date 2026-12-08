@@ -1,0 +1,382 @@
+# =====================================================================
+#  ROULETTE - config
+#  Edit lewat File Manager panel hosting, simpan, lalu ketik /roulette reload
+# =====================================================================
+
+# Nama akun Minecraft yang boleh /roulette dan /roulette reload (console juga boleh).
+# Cuma satu orang. Server offline-mode (cracked) bisa dipalsukan namanya, hati-hati.
+owner: "GANTI_NAMA_KAMU"
+
+# Hitung mundur (detik) sebelum GUI muncul di layar semua pemain.
+countdown-seconds: 10
+# Panjang animasi putaran (makin besar makin lama). 10 - 80.
+spin-steps: 30
+# Berapa lama hasil ditahan di layar setelah berhenti (20 tick = 1 detik).
+hold-ticks: 50
+# Jeda /roulette test per pemain (detik).
+test-cooldown-seconds: 15
+# Jumlah baris yang ditampilkan /roulette history.
+history-show: 10
+timezone: "Asia/Jakarta"
+
+# Format teks: MiniMessage, contoh <red>, <gold>, <bold>, <#ff8800>.
+messages:
+  no-permission: "<red>Cuma admin yang boleh pakai perintah ini."
+  config-invalid: "<red>Config roulette belum valid, cek console server."
+  running: "<red>Roulette lagi jalan, tunggu selesai dulu."
+  started: "<green>Roulette dimulai!"
+  no-players: "<red>Tidak ada pemain online."
+  reloaded: "<yellow>Config roulette di-reload."
+  reload-blocked: "<red>Tidak bisa reload saat roulette berjalan."
+  player-only: "Perintah ini hanya untuk pemain."
+  usage: "<gray>Pakai: <white>/roulette chances</white>, <white>test</white>, <white>history</white>, <white>claim</white>"
+  test-cooldown: "<red>Tunggu {seconds} detik lagi sebelum test lagi."
+  test-running: "<red>Test kamu masih jalan."
+  test-result: "<gray>[TEST] Hasilnya: {tier} <gray>» {prize} <dark_gray>(tidak ada hadiah)"
+  countdown-title: "<yellow><bold>{n}"
+  countdown-subtitle: "<gold>Roulette sebentar lagi!"
+  gui-title-tier: "Roulette • Putaran 1: Tier"
+  gui-title-prize: "Roulette • Putaran 2: {tier}"
+  result: "<gold><bold>ROULETTE! <reset>{tier} <dark_gray>» <white>{prize} <gray>(dari {owner})"
+  join-pending: "<yellow>Kamu punya <gold>{count}</gold> hadiah roulette belum diklaim. Ketik <gold>/roulette claim</gold>!"
+  claim-empty: "<gray>Tidak ada hadiah roulette yang menunggu."
+  claim-title: "Hadiah Roulette ({page}/{pages})"
+  claim-done: "<green>Hadiah diklaim: <white>{prize}"
+  claim-all-done: "<green>{count} hadiah diklaim!"
+  history-header: "<gold>Riwayat Roulette"
+  history-empty: "<gray>Belum ada riwayat roulette."
+  history-line: "<gray>{date} <dark_gray>• {tier} <dark_gray>» <white>{prize}"
+  chances-header: "<gold>Chance Roulette"
+  chances-tier-line: "{tier} <gray>- <white>{chance} <dark_gray>({count} hadiah)"
+  chances-footer: "<gray>Lihat hadiah per tier: <white>/roulette chances <nama tier>"
+  chances-prize-header: "<gold>Hadiah tier {tier}<gray> (arahkan kursor ke nama hadiah buat lihat isinya)"
+  chances-prize-line: "<dark_gray>• <white>{prize} <gray>- {chance}"
+  unknown-tier: "<red>Tier tidak ditemukan."
+
+# ---------------------------------------------------------------------
+# TIER (putaran 1) dan HADIAH (putaran 2)
+#
+# chance : bobot tier. Yang ditampilkan ke pemain adalah persen dari total.
+# weight : bobot hadiah di dalam tier.
+# items  : "MATERIAL jumlah enchant:level ...". Jumlah besar otomatis dipecah per stack.
+# xp     : (opsional) XP yang ikut diberikan.
+# buffs  : "efek:level:detik". Kalau hadiah punya buffs sendiri, itu yang dipakai
+#          (buffs: [] artinya tanpa buff). Kalau tidak ada, pakai buffs tier.
+# announce: (opsional) pesan chat khusus untuk hadiah itu.
+# Semua pemain online dapat hadiah yang sama. Pemain offline dapat lewat /roulette claim.
+# ---------------------------------------------------------------------
+tiers:
+  common:
+    name: "<gray><bold>COMMON"
+    icon: IRON_INGOT
+    chance: 50
+    lightning: false
+    particles: 10
+    sound: "entity.experience_orb.pickup"
+    buffs:
+      - "speed:1:180"
+    prizes:
+      bangunan:
+        name: "Paket Bangunan"
+        icon: BRICKS
+        weight: 25
+        buffs:
+          - "haste:1:300"
+        items:
+          - "STONE_BRICKS 64"
+          - "OAK_LOG 64"
+          - "GLASS 32"
+      makanan:
+        name: "Paket Makanan"
+        icon: COOKED_BEEF
+        weight: 25
+        buffs:
+          - "regeneration:1:60"
+        items:
+          - "COOKED_BEEF 32"
+          - "GOLDEN_CARROT 16"
+          - "BREAD 16"
+      tambang:
+        name: "Paket Tambang"
+        icon: IRON_PICKAXE
+        weight: 25
+        buffs:
+          - "night_vision:1:300"
+        items:
+          - "IRON_INGOT 24"
+          - "COAL 32"
+          - "TORCH 64"
+      redstone:
+        name: "Paket Redstone"
+        icon: REDSTONE
+        weight: 15
+        buffs:
+          - "jump_boost:2:300"
+        items:
+          - "REDSTONE 64"
+          - "REPEATER 8"
+          - "COMPARATOR 4"
+          - "PISTON 4"
+          - "STICKY_PISTON 4"
+          - "OBSERVER 4"
+      bertahan:
+        name: "Paket Bertahan Hidup"
+        icon: SHIELD
+        weight: 20
+        buffs:
+          - "resistance:1:180"
+        items:
+          - "SHIELD 1"
+          - "BOW 1"
+          - "ARROW 32"
+          - "WATER_BUCKET 1"
+          - "WHITE_BED 1"
+
+  rare:
+    name: "<aqua><bold>RARE"
+    icon: DIAMOND
+    chance: 30
+    lightning: false
+    particles: 25
+    sound: "entity.player.levelup"
+    buffs:
+      - "speed:1:300"
+      - "haste:1:300"
+    prizes:
+      armor_iron:
+        name: "Full Set Armor Iron"
+        icon: IRON_CHESTPLATE
+        weight: 25
+        buffs:
+          - "resistance:1:300"
+        items:
+          - "IRON_HELMET 1 protection:3 unbreaking:3"
+          - "IRON_CHESTPLATE 1 protection:3 unbreaking:3"
+          - "IRON_LEGGINGS 1 protection:3 unbreaking:3"
+          - "IRON_BOOTS 1 protection:3 unbreaking:3 feather_falling:3"
+      tools_iron:
+        name: "Full Set Tools Iron"
+        icon: IRON_PICKAXE
+        weight: 25
+        buffs:
+          - "haste:2:300"
+        items:
+          - "IRON_PICKAXE 1 efficiency:4 unbreaking:3"
+          - "IRON_AXE 1 efficiency:4 unbreaking:3"
+          - "IRON_SHOVEL 1 efficiency:4 unbreaking:3"
+          - "IRON_SWORD 1 sharpness:3 unbreaking:3"
+      diamond:
+        name: "Paket Diamond"
+        icon: DIAMOND
+        weight: 20
+        buffs:
+          - "luck:1:600"
+        items:
+          - "DIAMOND 16"
+          - "GOLDEN_APPLE 4"
+          - "ENDER_PEARL 8"
+      bangunan_premium:
+        name: "Paket Bangunan Premium"
+        icon: QUARTZ_BLOCK
+        weight: 15
+        buffs:
+          - "haste:2:600"
+        items:
+          - "QUARTZ_BLOCK 64"
+          - "GLASS 64"
+          - "SEA_LANTERN 16"
+          - "SMOOTH_STONE 64"
+      enchanting:
+        name: "Paket Enchanting"
+        icon: ENCHANTING_TABLE
+        weight: 15
+        xp: 100
+        buffs:
+          - "regeneration:1:120"
+        items:
+          - "ENCHANTING_TABLE 1"
+          - "BOOKSHELF 15"
+          - "LAPIS_LAZULI 32"
+          - "EXPERIENCE_BOTTLE 32"
+
+  epic:
+    name: "<light_purple><bold>EPIC"
+    icon: DIAMOND_BLOCK
+    chance: 14
+    lightning: false
+    particles: 45
+    sound: "ui.toast.challenge_complete"
+    buffs:
+      - "speed:2:300"
+      - "haste:2:300"
+      - "regeneration:1:60"
+    prizes:
+      armor_diamond:
+        name: "Full Set Armor Diamond"
+        icon: DIAMOND_CHESTPLATE
+        weight: 25
+        buffs:
+          - "resistance:2:240"
+          - "absorption:2:240"
+        items:
+          - "DIAMOND_HELMET 1 protection:4 unbreaking:3 mending:1 respiration:3 aqua_affinity:1"
+          - "DIAMOND_CHESTPLATE 1 protection:4 unbreaking:3 mending:1"
+          - "DIAMOND_LEGGINGS 1 protection:4 unbreaking:3 mending:1"
+          - "DIAMOND_BOOTS 1 protection:4 unbreaking:3 mending:1 feather_falling:4"
+      tools_diamond:
+        name: "Full Set Tools Diamond"
+        icon: DIAMOND_PICKAXE
+        weight: 25
+        buffs:
+          - "haste:3:300"
+        items:
+          - "DIAMOND_PICKAXE 1 efficiency:5 unbreaking:3 mending:1 fortune:3"
+          - "DIAMOND_AXE 1 efficiency:5 unbreaking:3 mending:1"
+          - "DIAMOND_SHOVEL 1 efficiency:5 unbreaking:3 mending:1"
+          - "DIAMOND_HOE 1 efficiency:5 unbreaking:3 mending:1"
+          - "DIAMOND_SWORD 1 sharpness:5 unbreaking:3 mending:1 looting:3 sweeping_edge:3"
+      pvp:
+        name: "Paket PvP"
+        icon: TOTEM_OF_UNDYING
+        weight: 20
+        buffs:
+          - "strength:1:300"
+          - "speed:1:300"
+        items:
+          - "SHIELD 1 unbreaking:3 mending:1"
+          - "BOW 1 unbreaking:3 power:5 flame:1 infinity:1"
+          - "ARROW 1"
+          - "GOLDEN_APPLE 8"
+          - "ENDER_PEARL 16"
+          - "TOTEM_OF_UNDYING 1"
+      diamond_besar:
+        name: "Paket Diamond Besar"
+        icon: DIAMOND_BLOCK
+        weight: 15
+        buffs:
+          - "luck:2:600"
+        items:
+          - "DIAMOND 48"
+          - "GOLDEN_APPLE 8"
+          - "EXPERIENCE_BOTTLE 64"
+
+  legendary:
+    name: "<gold><bold>LEGENDARY"
+    icon: NETHERITE_INGOT
+    chance: 5
+    lightning: true
+    particles: 80
+    sound: "entity.ender_dragon.growl"
+    buffs:
+      - "strength:1:300"
+      - "speed:2:300"
+      - "haste:2:300"
+      - "regeneration:2:120"
+    prizes:
+      armor_netherite:
+        name: "Full Set Armor Netherite"
+        icon: NETHERITE_CHESTPLATE
+        weight: 30
+        buffs:
+          - "resistance:2:300"
+          - "fire_resistance:1:600"
+        items:
+          - "NETHERITE_HELMET 1 protection:4 unbreaking:3 mending:1 respiration:3 aqua_affinity:1"
+          - "NETHERITE_CHESTPLATE 1 protection:4 unbreaking:3 mending:1"
+          - "NETHERITE_LEGGINGS 1 protection:4 unbreaking:3 mending:1"
+          - "NETHERITE_BOOTS 1 protection:4 unbreaking:3 mending:1 feather_falling:4"
+      tools_netherite:
+        name: "Full Set Tools Netherite"
+        icon: NETHERITE_PICKAXE
+        weight: 30
+        buffs:
+          - "haste:3:600"
+        items:
+          - "NETHERITE_PICKAXE 1 efficiency:5 unbreaking:3 mending:1 fortune:3"
+          - "NETHERITE_AXE 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_SHOVEL 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_HOE 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_SWORD 1 sharpness:5 unbreaking:3 mending:1 looting:3 sweeping_edge:3"
+      elytra:
+        name: "Elytra + Roket"
+        icon: ELYTRA
+        weight: 20
+        buffs:
+          - "slow_falling:1:300"
+        items:
+          - "ELYTRA 1 unbreaking:3 mending:1"
+          - "FIREWORK_ROCKET 64"
+      netherite_gapple:
+        name: "Netherite + Golden Apple"
+        icon: ENCHANTED_GOLDEN_APPLE
+        weight: 20
+        buffs:
+          - "strength:2:300"
+          - "absorption:3:300"
+        items:
+          - "NETHERITE_INGOT 6"
+          - "ENCHANTED_GOLDEN_APPLE 4"
+          - "TOTEM_OF_UNDYING 2"
+
+  jackpot:
+    name: "<yellow><bold>JACKPOT"
+    icon: NETHER_STAR
+    chance: 1
+    lightning: true
+    particles: 150
+    sound: "ui.toast.challenge_complete"
+    buffs:
+      - "strength:2:600"
+      - "speed:2:600"
+      - "haste:3:600"
+      - "regeneration:2:300"
+      - "resistance:1:600"
+    prizes:
+      netherite_all:
+        name: "Netherite Full Set + Tools"
+        icon: NETHERITE_BLOCK
+        weight: 15
+        items:
+          - "NETHERITE_HELMET 1 protection:4 unbreaking:3 mending:1 respiration:3 aqua_affinity:1"
+          - "NETHERITE_CHESTPLATE 1 protection:4 unbreaking:3 mending:1"
+          - "NETHERITE_LEGGINGS 1 protection:4 unbreaking:3 mending:1"
+          - "NETHERITE_BOOTS 1 protection:4 unbreaking:3 mending:1 feather_falling:4"
+          - "NETHERITE_PICKAXE 1 efficiency:5 unbreaking:3 mending:1 fortune:3"
+          - "NETHERITE_AXE 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_SHOVEL 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_HOE 1 efficiency:5 unbreaking:3 mending:1"
+          - "NETHERITE_SWORD 1 sharpness:5 unbreaking:3 mending:1 looting:3 sweeping_edge:3"
+          - "TOTEM_OF_UNDYING 1"
+      op_tools:
+        name: "Tools Netherite OP"
+        icon: NETHERITE_PICKAXE
+        weight: 15
+        items:
+          - "NETHERITE_PICKAXE 1 efficiency:10 fortune:5 unbreaking:10 mending:1"
+          - "NETHERITE_AXE 1 efficiency:10 unbreaking:10 mending:1"
+          - "NETHERITE_SHOVEL 1 efficiency:10 unbreaking:10 mending:1"
+      stack_netherite:
+        name: "Tumpukan Netherite"
+        icon: NETHERITE_INGOT
+        weight: 25
+        items:
+          - "NETHERITE_INGOT 32"
+          - "DIAMOND_BLOCK 32"
+          - "ENCHANTED_GOLDEN_APPLE 16"
+          - "BEACON 1"
+      elytra_trident:
+        name: "Elytra + Trident OP"
+        icon: TRIDENT
+        weight: 25
+        items:
+          - "ELYTRA 1 unbreaking:5 mending:1"
+          - "FIREWORK_ROCKET 64"
+          - "TRIDENT 1 loyalty:3 channeling:1 impaling:5 unbreaking:3 mending:1"
+      kentang:
+        name: "Kentang Sial :("
+        icon: POTATO
+        weight: 20
+        buffs: []
+        announce: "<yellow>Hahaha... JACKPOT-nya cuma <white>1 kentang</white>! Sabar ya :D <gray>(dari {owner})"
+        items:
+          - "POTATO 1"

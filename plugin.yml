@@ -1,0 +1,10 @@
+name: Roulette
+version: '${project.version}'
+main: com.example.roulette.RoulettePlugin
+api-version: '1.21'
+description: Roulette hadiah buat semua pemain, dua putaran (tier lalu hadiah)
+
+commands:
+  roulette:
+    description: Roulette hadiah server
+    usage: /<command> [chances|test|history|claim|reload]
